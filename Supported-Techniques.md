@@ -75,6 +75,7 @@
   - `name`: Name of the mail flow rule.
 
 
+
 | Technique                | Graph | EWS | REST |
 |--------------------------|:-----:|:---:|:----:|
 | read_email               | X     | X   | NA   |
