@@ -23,9 +23,9 @@ Depending on the `auth_type` defined on the techniques section, certain fields m
 
 - **tenant_id**: The unique identifier of the Azure or O365 tenant that the application is registering with. Required for all authentication flows.
 
-- **client_id**: The application (client) ID that's assigned to your app by Azure when the app is registered. It uniquely identifies the application within the Azure AD tenant. Required for all authentication flows.
+- **client_id**: The application (client) ID that's assigned to your app by Azure when the app is registered. It uniquely identifies the application within the Azure AD tenant. Required for the Client Credentials flow.
 
-- **client_secret**: A secret string that the application uses to prove its identity when requesting a token. Also referred to as application password. Required for Client Credentials flow and optionally for ROPC flow when confidential clients are involved.
+- **client_secret**: A secret string that the application uses to prove its identity when requesting a token. Also referred to as application password. Required for the Client Credentials flow.
 
 - **username**: The username of the user you want to authenticate as. This is typically an email address. Required for Resource Owner Password Credentials flow.
 
