@@ -1,5 +1,4 @@
-Supported Techniques
- 
+
 ## Technique Descriptions
 
 ### read_email
