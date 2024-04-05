@@ -1,6 +1,4 @@
 
-## Technique Descriptions
-
 ### read_email
 
 - **Supported Methods**: Graph, EWS
