@@ -56,7 +56,8 @@ In this section, users can list the adversary techniques they want msInvader to 
 ### Fields Description:
 
 - **auth_method**: Defines the OAuth flow for authentication. Options include:
-  - `resource_owner` for Resource Owner Password Credentials (ROPC) flow.
+  - `resource_owner` for Resource Owner Password Credentials (ROPC) flow. 
+**Note: This flow does not work for accounts with Multi-Factor Authentication (MFA) enabled.**
   - `device_code` for Device Code flow.
   - `client_credentials` for Client Credentials flow.
 - **technique**: Name of the technique to simulate.
