@@ -56,9 +56,9 @@ In this section, users can list the adversary techniques they want msInvader to 
 ### Fields Description:
 
 - **auth_type**: Defines the OAuth flow for authentication. Options include:
-  - `1` for Resource Owner Password Credentials (ROPC) flow.
-  - `2` for Device Code flow.
-  - `3` for Client Credentials flow.
+  - `resource_owner` for Resource Owner Password Credentials (ROPC) flow.
+  - `device_code` for Device Code flow.
+  - `client_credentials` for Client Credentials flow.
 - **technique**: Name of the technique to simulate.
 - **enabled**: Boolean (`True` or `False`) indicating if the technique should be simulated.
 - **parameters**: Nested key-value pairs that provide specific instructions for the technique simulation, such as the `method` to use, `mailbox` to target, etc.
