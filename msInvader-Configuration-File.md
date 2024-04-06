@@ -19,7 +19,7 @@ This section details the authentication method msInvader will use to interact wi
 
 ### Fields Description:
 
-Depending on the `auth_type` defined on the techniques section, certain fields may be required:
+Depending on the `auth_method` defined on the techniques section, certain fields may be required:
 
 - **tenant_id**: The unique identifier of the Azure or O365 tenant that the application is registering with. Required for all authentication flows.
 
@@ -55,7 +55,7 @@ In this section, users can list the adversary techniques they want msInvader to 
 
 ### Fields Description:
 
-- **auth_type**: Defines the OAuth flow for authentication. Options include:
+- **auth_method**: Defines the OAuth flow for authentication. Options include:
   - `resource_owner` for Resource Owner Password Credentials (ROPC) flow.
   - `device_code` for Device Code flow.
   - `client_credentials` for Client Credentials flow.
@@ -72,7 +72,7 @@ techniques:
   technique: "read_email"
     enabled: True
     parameters:
-      auth_type: 3
+      auth_method: 3
       method: "graph"
       mailbox: "user@example.com"
       limit: 10
@@ -80,7 +80,7 @@ techniques:
   technique: "create_rule"
     enabled: False
     parameters:
-      auth_type: 1
+      auth_method: 1
       method: "ews"
       mailbox: "user@example.com"
       rule_name: "Forward All Emails"
