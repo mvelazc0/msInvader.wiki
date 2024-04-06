@@ -72,7 +72,7 @@ techniques:
   technique: "read_email"
     enabled: True
     parameters:
-      auth_method: 3
+      auth_method: "client_credentials"
       method: "graph"
       mailbox: "user@example.com"
       limit: 10
@@ -80,7 +80,7 @@ techniques:
   technique: "create_rule"
     enabled: False
     parameters:
-      auth_method: 1
+      auth_method: "resource_owner"
       method: "ews"
       mailbox: "user@example.com"
       rule_name: "Forward All Emails"
