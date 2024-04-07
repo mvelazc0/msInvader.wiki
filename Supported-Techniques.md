@@ -89,10 +89,11 @@
 
 | Technique                | Graph | EWS | REST |
 |--------------------------|:-----:|:---:|:----:|
-| read_email               | X     | X   | NA   |
+| read_email               | X     | X   |      |
+| search_mailbox           | X     | X   |      |
 | create_rule              | X     | X   | X    |
-| enable_email_forwarding  | NA    | NA  | X    |
-| add_folder_permission    | NA    | X   | X    |
-| add_mailbox_delegation   | NA    | NA  | X    |
-| run_compliance_search    | NA    | X   | NA   |
-| create_mailflow          | NA    | NA  | X    |
+| enable_email_forwarding  |       |     | X    |
+| add_folder_permission    |       | X   | X    |
+| add_mailbox_delegation   |       |     | X    |
+| run_compliance_search    |       | X   |      |
+| create_mailflow          |       |     | X    |
