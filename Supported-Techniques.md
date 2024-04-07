@@ -3,6 +3,7 @@
 
 - **Supported Methods**: Graph, EWS
 - **Description**: Simulates the action of reading emails from a specified mailbox, demonstrating data access and potential exfiltration capabilities.
+- **Execution Context**: Operates within the access scope of the authenticated user's mailbox with user credentials; with application credentials and the necessary permissions, it extends to reading emails from any mailbox in the organization.
 - **Parameters**:
   - `auth_type`: Authentication type used, with values ranging from 1 to 3, each representing a different authentication mechanism.
   - `method`: Specifies the API method used (Graph API or EWS).
@@ -14,6 +15,7 @@
 
 - **Supported Methods**: Graph
 - **Description**: Simulates an adversary conducting targeted searches within a mailbox to uncover sensitive information.
+- **Execution Context**: This technique operates exclusively within the scope of the authenticated user's mailbox based on provided user credentials. It does not support application authentication.
 - **Parameters**:
   - `auth_type`: Authentication type used, with values ranging from 1 to 3, each representing a different authentication mechanism.
   - `method`: Specifies the API method used (Graph API or EWS).
@@ -24,6 +26,7 @@
 
 - **Supported Methods**: Graph, EWS, REST
 - **Description**: Creates an email rule to automatically forward emails containing specified keywords, simulating discreet information exfiltration.
+- **Execution Context**: With user credentials, allows for creating email rules within the user's own mailbox; when using application credentials with adequate permissions, rules can be established across any user mailboxes organization-wide.
 - **Parameters**:
   - `auth_type`: Authentication type used.
   - `method`: Method used for rule creation (Graph, EWS, or REST).
@@ -36,6 +39,7 @@
 
 - **Supported Methods**: REST
 - **Description**: Enables automatic forwarding of all emails from a specified mailbox, simulating unauthorized email traffic diversion.
+- **Execution Context**: Can enable forwarding for the authenticated user's own mailbox with user credentials; with application credentials granted the right permissions, forwarding can be activated for any mailbox.
 - **Parameters**:
   - `auth_type`: Authentication type used.
   - `method`: This technique uses REST.
@@ -46,6 +50,7 @@
 
 - **Supported Methods**: REST, EWS
 - **Description**: Grants a user permission to access a specific folder in another user's mailbox, simulating unauthorized access to sensitive information.
+- **Execution Context**: Grants folder access rights within the user's mailbox using user credentials; application credentials with proper permissions can modify folder permissions across mailboxes organization-wide.
 - **Parameters**:
   - `auth_type`: Authentication type used.
   - `method`: Specifies REST or EWS.
@@ -58,6 +63,7 @@
 
 - **Supported Methods**: REST
 - **Description**: Grants a user full access to another user's mailbox, critical for simulating compromised account scenarios.
+- **Execution Context**: Allows mailbox delegation for the authenticated user's mailbox with user credentials; application credentials with sufficient permissions enable delegation setup for any mailbox in the organization.
 - **Parameters**:
   - `auth_type`: Authentication type used.
   - `method`: Uses REST.
@@ -69,6 +75,7 @@
 
 - **Supported Methods**: REST
 - **Description**: Executes a compliance search for specified keywords, simulating the search for sensitive or regulated information.
+- **Execution Context**: Requires privileges from either an application with the appropriate permissions or a high-privileged user account with administrative Exchange roles.
 - **Parameters**:
   - `auth_type`: Authentication type used.
   - `method`: Uses REST.
@@ -79,6 +86,7 @@
 
 - **Supported Methods**: REST
 - **Description**: Establishes a mail flow rule to forward emails based on defined criteria, simulating potential malicious redirection.
+- **Execution Context**: Can only be executed with sufficient privileges, accessible to applications granted the necessary permissions or users endowed with high-level administrative Exchange roles.
 - **Parameters**:
   - `auth_type`: Authentication type used.
   - `method`: Uses REST.
