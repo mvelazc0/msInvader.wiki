@@ -90,7 +90,7 @@
 | Technique                | Graph | EWS | REST |
 |--------------------------|:-----:|:---:|:----:|
 | read_email               | X     | X   |      |
-| search_mailbox           | X     | X   |      |
+| search_mailbox           | X     |     |      |
 | create_rule              | X     | X   | X    |
 | enable_email_forwarding  |       |     | X    |
 | add_folder_permission    |       | X   | X    |
