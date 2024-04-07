@@ -7,6 +7,17 @@
   - `auth_type`: Authentication type used, with values ranging from 1 to 3, each representing a different authentication mechanism.
   - `method`: Specifies the API method used (Graph API or EWS).
   - `mailbox`: Target email address from which emails will be read.
+  - `keyword`: Keyword for the search.
+  - `limit`: Maximum number of emails to be read.
+
+### search_mailbox
+
+- **Supported Methods**: Graph
+- **Description**: Simulates an adversary conducting targeted searches within a mailbox to uncover sensitive information.
+- **Parameters**:
+  - `auth_type`: Authentication type used, with values ranging from 1 to 3, each representing a different authentication mechanism.
+  - `method`: Specifies the API method used (Graph API or EWS).
+  - `mailbox`: Target email address from which emails will be read.
   - `limit`: Maximum number of emails to be read.
 
 ### create_rule
