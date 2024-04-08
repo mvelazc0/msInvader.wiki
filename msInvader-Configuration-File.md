@@ -55,14 +55,18 @@ In this section, users can list the adversary techniques they want msInvader to 
 
 ### Fields Description:
 
-- **auth_method**: Defines the OAuth flow for authentication. Options include:
-  - `resource_owner` for Resource Owner Password Credentials (ROPC) flow. 
-**Note: This flow does not work for accounts with Multi-Factor Authentication (MFA) enabled.**
-  - `device_code` for Device Code flow.
-  - `client_credentials` for Client Credentials flow.
 - **technique**: Name of the technique to simulate.
 - **enabled**: Boolean (`True` or `False`) indicating if the technique should be simulated.
 - **parameters**: Nested key-value pairs that provide specific instructions for the technique simulation, such as the `method` to use, `mailbox` to target, etc.
+  - **auth_method**: Defines the OAuth flow for authentication. Options include:
+    - `resource_owner` for Resource Owner Password Credentials (ROPC) flow. 
+  **Note: This flow does not work for accounts with Multi-Factor Authentication (MFA) enabled.**
+    - `device_code` for Device Code flow.
+    - `client_credentials` for Client Credentials flow.
+  - **access_method**: Defines how msInvader interacts with Exchange Online, specifying the API used for communication. 
+    - `graph`: Utilizes the Microsoft Graph API, offering comprehensive capabilities across Microsoft 365 services.
+    - `ews`: Employs Exchange Web Services, facilitating traditional email operations within Exchange Online.
+    - `rest`: Leverages RESTful APIs, including those used by the Exchange Online PowerShell module, for various administrative tasks.
 
 
 ### Example:
