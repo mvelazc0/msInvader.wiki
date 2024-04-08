@@ -8,7 +8,6 @@
   - `auth_type`: Authentication type used, with values ranging from 1 to 3, each representing a different authentication mechanism.
   - `method`: Specifies the API method used (Graph API or EWS).
   - `mailbox`: Target email address from which emails will be read.
-  - `keyword`: Keyword for the search.
   - `limit`: Maximum number of emails to be read.
 
 ### search_mailbox
@@ -19,8 +18,19 @@
 - **Parameters**:
   - `auth_type`: Authentication type used, with values ranging from 1 to 3, each representing a different authentication mechanism.
   - `method`: Specifies the API method used (Graph API or EWS).
+  - `keyword`: Keyword for the search.
   - `mailbox`: Target email address from which emails will be read.
-  - `limit`: Maximum number of emails to be read.
+  - `limit`: Optional parameter to limit the number of search results returned.
+
+### search_onedrive
+
+- **Supported Methods**: Graph
+- **Description**: Simulates an adversary conducting targeted searches within OneDrive and Sharepoint.
+- **Parameters**:
+  - `auth_type`: Authentication type used, with values indicating the specific OAuth flow.
+  - `method`: "graph" indicates the use of Microsoft Graph API for this simulation.
+  - `keyword`: Keyword for the search.
+  - `limit`: Optional parameter to limit the number of search results returned.
 
 ### create_rule
 
