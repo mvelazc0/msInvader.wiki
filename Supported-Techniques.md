@@ -26,6 +26,7 @@
 
 - **Supported Methods**: Graph
 - **Description**: Simulates an adversary conducting targeted searches within OneDrive and Sharepoint.
+- **Execution Context**: This technique operates exclusively within the scope of the authenticated user's OneDrive based on provided user credentials. It does not support application authentication.
 - **Parameters**:
   - `auth_type`: Authentication type used, with values indicating the specific OAuth flow.
   - `method`: "graph" indicates the use of Microsoft Graph API for this simulation.
