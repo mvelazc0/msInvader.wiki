@@ -17,7 +17,7 @@
 - **Execution Context**: This technique operates exclusively within the scope of the authenticated user's mailbox based on provided user credentials. It does not support application authentication.
 - **Parameters**:
   - `auth_method`: Authentication method used, with values indicating the specific OAuth flow.
-  - `method`: Specifies the API method used (Graph API or EWS).
+  - `method`: Specifies the API method used (Graph API).
   - `keyword`: Keyword for the search.
   - `mailbox`: Target email address from which emails will be read.
   - `limit`: Optional parameter to limit the number of search results returned.
