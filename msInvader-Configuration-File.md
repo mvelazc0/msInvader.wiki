@@ -17,19 +17,17 @@ playbooks:
 
 ## Authentication Section
 
-The `authentication` section contains tenant-level details required for msInvader to interact with M365 and Azure environments.
+This section contains tenant-level details required for msInvader to interact with M365 and Azure environments. It now includes a **sessions** subsection, which defines reusable authentication contexts for different users or accounts.
 
 ### Fields Description:
 
 - **tenant_id**: The unique identifier of the Azure or O365 tenant that the application is registering with. Required for all authentication flows.
 
----
+### Sessions Subsection
 
-## Sessions Section
+The `sessions` subsection defines reusable authentication contexts under the `authentication` section. Each session specifies the **authentication type** and relevant credentials.
 
-The `sessions` section defines reusable authentication contexts for different users or accounts. Each session specifies the **authentication type** and relevant credentials.
-
-### Fields Description:
+#### Fields Description:
 
 - **type**: The authentication flow to use. Supported types:
   - `resource_owner`: Resource Owner Password Credentials flow.  
@@ -40,22 +38,27 @@ The `sessions` section defines reusable authentication contexts for different us
 ### Example:
 
 ```yaml
-sessions:
-  compromised_user_1:
-    type: "resource_owner"
-    username: "victim1@contoso.com"
-    password: "SuperPass!!!"
 
-  compromised_user_2:
-    type: "device_code"
-    username: "victim2@contoso.com"
+authentication:
 
-  compromised_service_principal:
-    type: "client_credentials"
-    app_id: "10c8885b-1c37-4a4a-8adc-a5e507e403a8"
-    secret: "SuperSPS3cret"
+   tenant_id: "e523a1f3-31dc-45be-94ab-6a97be8d8cf8"
 
+   sessions:
 
+     compromised_user_1:
+       type: "resource_owner"
+       username: "victim1@contoso.com"
+       password: "SuperPass!!!"
+
+     compromised_user_2:
+       type: "device_code"
+       username: "victim2@contoso.com"
+
+     compromised_service_principal:
+       type: "client_credentials"
+       app_id: "10c8885b-1c37-4a4a-8adc-a5e507e403a8"
+       secret: "SuperSPS3cret"
+   
 ```
 
 ## Playbooks Section
