@@ -149,4 +149,46 @@
   - `principal_id`: The unique identifier (ID) of the user or service principal to assign the role to.  
   - `role_id`: The unique identifier (ID) of the directory role to be assigned.  
 
+### add_application_secret
 
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Adds a new client secret to an existing application, simulating scenarios where an attacker generates secrets to gain persistent access to an application.  
+- **Execution Context**: Requires an authenticated session with sufficient privileges, such as Application Administrator or permissions to manage the target application.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `app_id`: The unique object ID of the target application in Azure AD.  
+  - `description`: (Optional) A descriptive name for the client secret. Default is `"Simulation Secret"`.  
+  - `secret_duration`: (Optional) The validity period of the client secret in days. Default is `90` days.  
+
+
+### add_service_principal
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Registers a service principal for an external application in the target Azure AD environment, simulating scenarios where an attacker integrates a malicious or unauthorized app for persistent access.  
+- **Execution Context**: Requires an authenticated session with sufficient privileges, such as Application Administrator or Global Administrator roles.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `app_id`: The application (client) ID of the external multi-tenant app to register as a service principal.  
+
+
+### admin_consent
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Grants admin consent for an external application's permissions, simulating scenarios where an attacker provides elevated access to a malicious or unauthorized multi-tenant app.  
+- **Execution Context**: Requires an authenticated session with sufficient privileges, such as Global Administrator or Application Administrator roles.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `client_id`: The application (client) ID of the external multi-tenant app requesting consent.  
+  - `resource_id`: The service principal ID of the target resource being granted permissions.  
+  - `permissions`: A list of OAuth permissions (scopes) to be consented to, e.g., `User.Read.All`, `Mail.Read`.  
+
+### create_application_registration
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Registers a new application in Azure AD, simulating scenarios where an attacker creates a malicious application for persistence or further exploitation.  
+- **Execution Context**: Requires an authenticated session with sufficient privileges, such as Application Administrator or Global Administrator roles.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `app_name`: The display name for the new application.  
+  - `redirect_uris`: (Optional) A list of redirect URIs for the application. Default is an empty list.  
+  - `sign_in_audience`: (Optional) Specifies who can sign into the application. Default is `AzureADMyOrg`.  
