@@ -41,14 +41,21 @@ The `sessions` section defines reusable authentication contexts for different us
 
 ```yaml
 sessions:
-  victim1:
+  compromised_user_1:
     type: "resource_owner"
     username: "victim1@contoso.com"
     password: "SuperPass!!!"
 
-  victim2:
+  compromised_user_2:
     type: "device_code"
     username: "victim2@contoso.com"
+
+  compromised_service_principal:
+    type: "client_credentials"
+    app_id: "10c8885b-1c37-4a4a-8adc-a5e507e403a8"
+    secret: "SuperSPS3cret"
+
+
 ```
 
 ## Playbooks Section
