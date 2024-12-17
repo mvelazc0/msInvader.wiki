@@ -12,6 +12,7 @@ msInvader Documentation
   - [REST API Leveraged by the Exchange Online PowerShell Module](https://github.com/mvelazc0/msInvader/wiki/msInvader-Access-Methods#rest-api-leveraged-by-the-exchange-online-powershell-module)
 - [msInvader Configuration File](https://github.com/mvelazc0/msInvader/wiki/msInvader-Configuration-File)
   - [Authentication Section](https://github.com/mvelazc0/msInvader/wiki/msInvader-Configuration-File#authentication-section)
+    - [Sessions SubSection](https://github.com/mvelazc0/msInvader/wiki/msInvader-Configuration-File#sessions-subsection)
   - [Techniques Section](https://github.com/mvelazc0/msInvader/wiki/msInvader-Configuration-File#techniques-section)
 - [Supported Techniques](https://github.com/mvelazc0/msInvader/wiki/Supported-Techniques)
   - [read_email](https://github.com/mvelazc0/msInvader/wiki/Supported-Techniques#read_email)
