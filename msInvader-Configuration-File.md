@@ -1,15 +1,18 @@
-The YAML configuration file is crucial for customizing and running simulations with msInvader. 
+The YAML configuration file is crucial for customizing and running simulations with msInvader.
 
 ## Configuration Structure
 
-The YAML configuration file for msInvader consists of two main sections: `authentication` and `techniques`. Here's an overview of the file structure:
+The YAML configuration file for msInvader now consists of three main sections: `authentication`, `sessions`, and `playbooks`. Here's an overview of the updated file structure:
 
 ```yaml
 authentication:
-  # Authentication details go here
+  # Tenant-level authentication details
 
-techniques:
-  # Techniques and their parameters are defined here
+sessions:
+  # Reusable authentication contexts
+
+playbooks:
+  # Playbooks containing techniques and their parameters
 ```
 
 
