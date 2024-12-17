@@ -116,3 +116,37 @@
   - `jitter`: (Optional) Adds random variation to the sleep interval to evade pattern-based detection.  
   - `user_agent`: (Optional) Custom User-Agent string for the HTTP request.  
   - `proxy`: (Optional) HTTP/S proxy to route the requests.  
+
+### change_user_password
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Updates the password of a specified user account, simulating scenarios where an attacker resets or changes a user's password.  
+- **Execution Context**: Requires an authenticated session with sufficient privileges, such as a user with administrative roles or permissions to modify user accounts.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `user_id`: The unique identifier (ID) or username (UPN) of the target user account.  
+  - `new_password`: The new password to set for the target user account.  
+
+### assign_app_role
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Assigns application roles to a specified service principal, simulating scenarios where an attacker grants elevated permissions to applications or service principals.  
+- **Execution Context**: Requires an authenticated session with sufficient privileges to assign roles to service principals.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `service_principal_id`: The unique identifier (ID) of the target service principal to which the role will be assigned.  
+  - `resource_id`: The unique identifier (ID) of the resource (application) containing the app role.  
+  - `app_role_id`: The unique identifier (ID) of the app role to assign. Can be a single value or a list of IDs.  
+
+### assign_entra_role
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Assigns an Azure AD (Entra) role to a specified user or service principal, simulating privilege escalation scenarios where elevated permissions are granted.  
+- **Execution Context**: Requires an authenticated session with sufficient privileges, such as Privileged Role Administrator or Global Administrator roles.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `user_principal_name`: The User Principal Name (UPN) of the target user. (Optional if `principal_id` is provided).  
+  - `principal_id`: The unique identifier (ID) of the user or service principal to assign the role to.  
+  - `role_id`: The unique identifier (ID) of the directory role to be assigned.  
+
+
