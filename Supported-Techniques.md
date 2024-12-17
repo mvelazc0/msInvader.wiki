@@ -10,6 +10,8 @@
   - `mailbox`: Target email address from which emails will be read.
   - `limit`: Maximum number of emails to be read.
 
+---
+
 ### search_mailbox
 
 - **Supported Methods**: Graph
@@ -22,6 +24,8 @@
   - `mailbox`: Target email address from which emails will be read.
   - `limit`: Optional parameter to limit the number of search results returned.
 
+---
+
 ### search_onedrive
 
 - **Supported Methods**: Graph
@@ -32,6 +36,8 @@
   - `access_method`: "graph" indicates the use of Microsoft Graph API for this simulation.
   - `keyword`: Keyword for the search.
   - `limit`: Optional parameter to limit the number of search results returned.
+
+---
 
 ### create_rule
 
@@ -46,6 +52,8 @@
   - `forward_to`: Email address to which matching emails will be forwarded.
   - `body_contains`: Keyword that triggers the rule.
 
+---
+
 ### enable_email_forwarding
 
 - **Supported Methods**: REST
@@ -56,6 +64,8 @@
   - `access_method`: This technique uses REST.
   - `mailbox`: Mailbox from which emails will be forwarded.
   - `forward_to`: Destination email address for forwarded emails.
+
+---
 
 ### add_folder_permission
 
@@ -70,6 +80,8 @@
   - `grantee`: User being granted folder access.
   - `access_rights`: Level of access granted (e.g., Owner, Author).
 
+---
+
 ### add_mailbox_delegation
 
 - **Supported Methods**: REST
@@ -82,6 +94,8 @@
   - `grantee`: User granted access to the mailbox.
   - `access_rights`: Type of access granted, "FullAccess".
 
+---
+
 ### run_compliance_search
 
 - **Supported Methods**: REST
@@ -93,6 +107,8 @@
   - `keyword`: Keyword for the search.
   - `name`: Name of the compliance search.
 
+---
+
 ### create_mailflow_rule
 
 - **Supported Methods**: REST
@@ -103,6 +119,8 @@
   - `access_method`: Uses REST.
   - `forward_to`: Email address for forwarding.
   - `name`: Name of the mail flow rule.
+
+---
 
 
 ### password_spray
@@ -117,6 +135,8 @@
   - `user_agent`: (Optional) Custom User-Agent string for the HTTP request.  
   - `proxy`: (Optional) HTTP/S proxy to route the requests.  
 
+---
+
 ### change_user_password
 
 - **Supported Methods**: Microsoft Graph API  
@@ -126,6 +146,8 @@
   - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
   - `user_id`: The unique identifier (ID) or username (UPN) of the target user account.  
   - `new_password`: The new password to set for the target user account.  
+
+---
 
 ### assign_app_role
 
@@ -138,6 +160,8 @@
   - `resource_id`: The unique identifier (ID) of the resource (application) containing the app role.  
   - `app_role_id`: The unique identifier (ID) of the app role to assign. Can be a single value or a list of IDs.  
 
+---
+
 ### assign_entra_role
 
 - **Supported Methods**: Microsoft Graph API  
@@ -148,6 +172,8 @@
   - `user_principal_name`: The User Principal Name (UPN) of the target user. (Optional if `principal_id` is provided).  
   - `principal_id`: The unique identifier (ID) of the user or service principal to assign the role to.  
   - `role_id`: The unique identifier (ID) of the directory role to be assigned.  
+
+---
 
 ### add_application_secret
 
@@ -161,6 +187,8 @@
   - `secret_duration`: (Optional) The validity period of the client secret in days. Default is `90` days.  
 
 
+---
+
 ### add_service_principal
 
 - **Supported Methods**: Microsoft Graph API  
@@ -170,6 +198,8 @@
   - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
   - `app_id`: The application (client) ID of the external multi-tenant app to register as a service principal.  
 
+
+---
 
 ### admin_consent
 
@@ -182,6 +212,8 @@
   - `resource_id`: The service principal ID of the target resource being granted permissions.  
   - `permissions`: A list of OAuth permissions (scopes) to be consented to, e.g., `User.Read.All`, `Mail.Read`.  
 
+---
+
 ### create_application_registration
 
 - **Supported Methods**: Microsoft Graph API  
@@ -193,6 +225,8 @@
   - `redirect_uris`: (Optional) A list of redirect URIs for the application. Default is an empty list.  
   - `sign_in_audience`: (Optional) Specifies who can sign into the application. Default is `AzureADMyOrg`.  
 
+---
+
 ### send_email
 
 - **Supported Methods**: Microsoft Graph API  
@@ -203,3 +237,56 @@
   - `subject`: The subject of the email to be sent.  
   - `body`: The HTML content of the email body.  
   - `recipients`: A list of recipient email addresses.  
+
+---
+
+### enumerate_users
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Lists all users within the target directory, simulating reconnaissance activity to identify active user accounts.  
+- **Execution Context**: Requires an authenticated session with permissions to read user directory data (e.g., `User.Read.All`).  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+
+---
+
+### enumerate_groups
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Retrieves information about all groups in the target directory, simulating reconnaissance to identify group memberships or shared access points.  
+- **Execution Context**: Requires an authenticated session with permissions to read group data (e.g., `Group.Read.All`).  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+
+
+---
+
+### enumerate_applications
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Lists all registered applications within the tenant, simulating enumeration to identify potential applications for exploitation or persistence.  
+- **Execution Context**: Requires an authenticated session with permissions to read application data (e.g., `Application.Read.All`).  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+
+
+---
+
+### enumerate_service_principals
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Enumerates all service principals in the environment, simulating reconnaissance to identify service accounts and associated permissions.  
+- **Execution Context**: Requires an authenticated session with permissions to read service principal data (e.g., `Application.Read.All`).  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+
+---
+
+
+### enumerate_directory_roles
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Retrieves directory roles to identify privileged accounts in the target tenant, simulating reconnaissance for privilege escalation opportunities.  
+- **Execution Context**: Requires an authenticated session with permissions to read directory role data (e.g., `Directory.Read.All`).  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
