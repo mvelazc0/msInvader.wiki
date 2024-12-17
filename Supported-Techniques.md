@@ -192,3 +192,14 @@
   - `app_name`: The display name for the new application.  
   - `redirect_uris`: (Optional) A list of redirect URIs for the application. Default is an empty list.  
   - `sign_in_audience`: (Optional) Specifies who can sign into the application. Default is `AzureADMyOrg`.  
+
+### send_email
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Sends an email from the authenticated user’s account, simulating scenarios such as phishing attempts, lateral movement, or data exfiltration.  
+- **Execution Context**: Requires an authenticated session with an account that has permissions to send emails. The technique operates under the context of the signed-in user.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `subject`: The subject of the email to be sent.  
+  - `body`: The HTML content of the email body.  
+  - `recipients`: A list of recipient email addresses.  
