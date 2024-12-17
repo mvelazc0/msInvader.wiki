@@ -83,7 +83,7 @@ playbooks:
       - technique: "read_email"
         enabled: True
         parameters:
-          session: "victim1"
+          session: "compromised_user_1"
           access_method: "graph"
           mailbox: "victim1@contoso.com"
           limit: 10
@@ -91,7 +91,7 @@ playbooks:
       - technique: "create_rule"
         enabled: True
         parameters:
-          session: "victim1"
+          session: "compromised_user_1"
           access_method: "graph"
           mailbox: "victim1@contoso.com"
           rule_name: "Forward Emails"
@@ -100,7 +100,7 @@ playbooks:
       - technique: "add_folder_permission"
         enabled: True
         parameters:
-          session: "victim2"
+          session: "compromised_user_2"
           access_method: "rest"
           mailbox: "victim2@contoso.com"
           folder: "Inbox"
