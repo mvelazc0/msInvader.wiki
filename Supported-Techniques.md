@@ -1,3 +1,6 @@
+This page documents all the attack techniques supported by msInvader for M365/Azure adversary simulation.
+
+## Email and Exchange Online Techniques
 
 ### read_email
 
@@ -122,6 +125,7 @@
 
 ---
 
+## Azure Active Directory / Entra ID Techniques
 
 ### password_spray
 
@@ -282,7 +286,6 @@
 
 ---
 
-
 ### enumerate_directory_roles
 
 - **Supported Methods**: Microsoft Graph API  
@@ -290,3 +293,163 @@
 - **Execution Context**: Requires an authenticated session with permissions to read directory role data (e.g., `Directory.Read.All`).  
 - **Parameters**:  
   - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+
+## Azure Key Vault Techniques
+
+### list_key_vaults
+- **Supported Methods**: ARM
+- **Description**: Discovers Key Vaults across Azure subscriptions.
+- **Execution Context**: Requires Reader permissions on the subscription or resource groups.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID to search within.
+
+### list_keyvault_items
+- **Supported Methods**: Key Vault API
+- **Description**: Enumerates secrets, keys, and certificates in Key Vaults.
+- **Execution Context**: Requires appropriate Key Vault access policies (Get, List permissions).
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "keyvault" indicates the use of Key Vault API.
+  - `keyvault_url`: URL of the target Key Vault.
+  - `item_type`: Type of items to enumerate ("secrets", "keys", "certificates", or empty for all).
+  - `max_results`: Maximum number of results to return (optional).
+
+### access_key_vault_item
+- **Supported Methods**: Key Vault API
+- **Description**: Accesses and retrieves Key Vault item values (secrets, keys, certificates).
+- **Execution Context**: Requires appropriate Key Vault access policies (Get permissions).
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "keyvault" indicates the use of Key Vault API.
+  - `keyvault_name`: Name of the target Key Vault.
+  - `item_type`: Type of item to access ("secret", "key", "certificate", or empty for auto-detection).
+  - `item_name`: Name of the specific item to access (optional - if not provided, enumerates all).
+  - `version`: Specific version of the item (optional).
+
+### add_keyvault_access_policy
+- **Supported Methods**: ARM
+- **Description**: Adds access policies to Key Vaults for persistent access.
+- **Execution Context**: Requires Key Vault Contributor or Owner permissions.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID.
+  - `resource_group`: Resource group containing the Key Vault.
+  - `keyvault_name`: Name of the target Key Vault.
+  - `user_principal_object_id`: Object ID of the user/service principal to grant access to.
+  - `tenant_id`: Azure AD tenant ID.
+
+### list_keyvault_access_policies
+- **Supported Methods**: ARM
+- **Description**: Enumerates existing Key Vault access policies.
+- **Execution Context**: Requires Reader permissions on the Key Vault.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID.
+  - `resource_group`: Resource group containing the Key Vault.
+  - `keyvault_name`: Name of the target Key Vault.
+
+## Azure Resource Manager (ARM) Techniques
+
+### enumerate_arm_role_assignments
+- **Supported Methods**: ARM
+- **Description**: Discovers all role assignments in Azure subscriptions.
+- **Execution Context**: Requires Reader permissions on the subscription.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID to enumerate role assignments within.
+
+### enumerate_arm_resources
+- **Supported Methods**: ARM
+- **Description**: Provides comprehensive Azure resource discovery (VMs, storage accounts, databases, etc.).
+- **Execution Context**: Requires Reader permissions on the subscription.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID to enumerate resources within.
+
+### enumerate_privileged_arm_role_holders
+- **Supported Methods**: ARM
+- **Description**: Identifies users and service principals with high-privilege roles (Owner, Contributor, User Access Administrator).
+- **Execution Context**: Requires Reader permissions on the subscription.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID to search for privileged role assignments.
+
+## Azure Virtual Machine Techniques
+
+### execute_command
+- **Supported Methods**: ARM (VM Run Command)
+- **Description**: Executes commands on Azure VMs (supports both Linux and Windows).
+- **Execution Context**: Requires Virtual Machine Contributor permissions and VM must be running.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID.
+  - `resource_group`: Resource group containing the VM.
+  - `vm_name`: Name of the target virtual machine.
+  - `command`: Command configuration object containing:
+    - `type`: OS type ("linux" or "windows").
+    - `script`: Array of command lines to execute.
+    - `parameters`: Array of parameters for the script (optional).
+  - `poll_interval`: Polling interval for async operations (optional, default 5 seconds).
+  - `timeout`: Maximum time to wait for command completion (optional, default 300 seconds).
+
+### execute_custom_script
+- **Supported Methods**: ARM (VM Extensions)
+- **Description**: Deploys and executes custom scripts via VM extensions.
+- **Execution Context**: Requires Virtual Machine Contributor permissions.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID.
+  - `resource_group`: Resource group containing the VM.
+  - `location`: Azure region where the VM is located.
+  - `vm_name`: Name of the target virtual machine.
+  - `extension_name`: Name for the VM extension.
+  - `script_url`: URL of the script to download and execute.
+  - `os_type`: Operating system type ("linux" or "windows").
+
+### reset_password
+- **Supported Methods**: ARM (VM Extensions)
+- **Description**: Resets VM user passwords using Azure VM Access extensions.
+- **Execution Context**: Requires Virtual Machine Contributor permissions.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID.
+  - `resource_group`: Resource group containing the VM.
+  - `location`: Azure region where the VM is located.
+  - `vm_name`: Name of the target virtual machine.
+  - `username`: Username to reset password for.
+  - `new_password`: New password to set.
+  - `os_type`: Operating system type ("linux" or "windows").
+
+### list_extensions
+- **Supported Methods**: ARM
+- **Description**: Enumerates installed VM extensions.
+- **Execution Context**: Requires Reader permissions on the virtual machine.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID.
+  - `resource_group`: Resource group containing the VM.
+  - `vm_name`: Name of the target virtual machine.
+
+### delete_extension
+- **Supported Methods**: ARM
+- **Description**: Removes VM extensions for cleanup purposes.
+- **Execution Context**: Requires Virtual Machine Contributor permissions.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "arm" indicates the use of Azure Resource Manager API.
+  - `subscription_id`: Azure subscription ID.
+  - `resource_group`: Resource group containing the VM.
+  - `location`: Azure region where the VM is located.
+  - `vm_name`: Name of the target virtual machine.
+  - `extension_name`: Name of the extension to remove.
