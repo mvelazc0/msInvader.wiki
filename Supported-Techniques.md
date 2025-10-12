@@ -15,6 +15,19 @@ This page documents all the attack techniques supported by msInvader for M365/Az
 
 ---
 
+### send_email
+
+- **Supported Methods**: Microsoft Graph API  
+- **Description**: Sends an email from the authenticated user’s account, simulating scenarios such as phishing attempts, lateral movement, or data exfiltration.  
+- **Execution Context**: Requires an authenticated session with an account that has permissions to send emails. The technique operates under the context of the signed-in user.  
+- **Parameters**:  
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+  - `subject`: The subject of the email to be sent.  
+  - `body`: The HTML content of the email body.  
+  - `recipients`: A list of recipient email addresses.  
+
+---
+
 ### search_mailbox
 
 - **Supported Methods**: Graph
@@ -231,18 +244,7 @@ This page documents all the attack techniques supported by msInvader for M365/Az
 
 ---
 
-### send_email
 
-- **Supported Methods**: Microsoft Graph API  
-- **Description**: Sends an email from the authenticated user’s account, simulating scenarios such as phishing attempts, lateral movement, or data exfiltration.  
-- **Execution Context**: Requires an authenticated session with an account that has permissions to send emails. The technique operates under the context of the signed-in user.  
-- **Parameters**:  
-  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
-  - `subject`: The subject of the email to be sent.  
-  - `body`: The HTML content of the email body.  
-  - `recipients`: A list of recipient email addresses.  
-
----
 
 ### enumerate_users
 
@@ -293,6 +295,26 @@ This page documents all the attack techniques supported by msInvader for M365/Az
 - **Execution Context**: Requires an authenticated session with permissions to read directory role data (e.g., `Directory.Read.All`).  
 - **Parameters**:  
   - `session`: Defines the authentication context, specifying which user or account the technique will execute under.  
+
+### enumerate_app_role_assignments
+- **Supported Methods**: Graph
+- **Description**: Lists all app roles assigned to the calling principal (user or service principal).
+- **Execution Context**: Automatically determines the correct endpoint based on the token type (user vs service principal).
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "graph" indicates the use of Microsoft Graph API.
+
+### create_user
+- **Supported Methods**: Graph
+- **Description**: Creates a new user account in Azure AD.
+- **Execution Context**: Requires User Administrator or Global Administrator permissions.
+- **Parameters**:
+  - `session`: Defines the authentication context, specifying which user or account the technique will execute under.
+  - `access_method`: "graph" indicates the use of Microsoft Graph API.
+  - `display_name`: Display name for the new user.
+  - `user_principal_name`: UPN for the new user.
+  - `password`: Initial password for the new user.
+
 
 ## Azure Key Vault Techniques
 
